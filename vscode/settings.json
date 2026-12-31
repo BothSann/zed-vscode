@@ -6,10 +6,11 @@
   "workbench.iconTheme": "material-icon-theme",
   "editor.fontFamily": "'JetBrainsMono Nerd Font', Menlo, monospace",
   "editor.fontLigatures": true,
-  "editor.fontSize": 15,
   "editor.lineHeight": 1.5,
   "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono'",
-  "terminal.integrated.lineHeight": 1.618, // = Zed "comfortable"
+  "terminal.integrated.lineHeight": 1.1,
+  "editor.cursorStyle": "block",
+  "editor.cursorBlinking": "smooth",
 
   // ---- Editor behaviour (shared with Zed) ----
   "editor.tabSize": 2,
@@ -27,17 +28,15 @@
   "editor.formatOnSave": true,
 
   // ---- Formatting ----
-  // JS/TS/JSON/CSS: Biome on save. Style from the project's biome.json, or ~/biome.json
-  // (../biome/home.biome.json) when the project has none. No lint auto-fix, no import sorting.
-  "[javascript]": { "editor.defaultFormatter": "biomejs.biome" },
-  "[javascriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
-  "[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
-  "[typescriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
-  "[json]": { "editor.defaultFormatter": "biomejs.biome" },
-  "[jsonc]": { "editor.defaultFormatter": "biomejs.biome" },
-  "[css]": { "editor.defaultFormatter": "biomejs.biome" },
-  "biome.lsp.bin": "/opt/homebrew/bin/biome",
-  "biome.suggestInstallingGlobally": false,
+  // JS/TS/JSON/CSS: Prettier on save. Style from the project's .prettierrc, or ~/.prettierrc
+  // (../prettier/home.prettierrc) when the project has none.
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[javascriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[css]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
 
   // HTML/Markdown/YAML/Vue/SCSS: Prettier (same as Zed's built-in Prettier)
   "[html]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
@@ -63,6 +62,8 @@
   "php.validate.enable": false,
 
   // ---- Misc ----
+  // Disable Workspace Trust / Restricted Mode prompts
+  "security.workspace.trust.enabled": false,
   // Open localhost links in the normal browser, not VS Code's built-in one
   "workbench.browser.openLocalhostLinks": false,
   "files.associations": {
@@ -76,8 +77,7 @@
     "https://json.schemastore.org/": true,
     "https://spec.openapis.org/": true,
     "https://json-schema.org/": true,
-    "https://developer.microsoft.com/json-schemas/": true,
-    "https://biomejs.dev": true
+    "https://developer.microsoft.com/json-schemas/": true
   },
   "github.copilot.nextEditSuggestions.eagerness": "low",
   "github.copilot.enable": {
@@ -85,5 +85,7 @@
     "plaintext": false,
     "markdown": false,
     "scminput": false
-  }
+  },
+  "editor.fontSize": 14,
+  "diffEditor.ignoreTrimWhitespace": false
 }

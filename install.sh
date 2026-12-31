@@ -17,10 +17,9 @@ link zed/tasks.json        "$HOME/.config/zed/tasks.json"
 link vscode/settings.json  "$VSC/settings.json"
 link vscode/keybindings.json "$VSC/keybindings.json"
 link vscode/tasks.json     "$VSC/tasks.json"
-link biome/home.biome.json      "$HOME/biome.json"
-# Work projects (~/Dev/redant) use 4 spaces, matching their .editorconfig
-[ -d "$HOME/Dev/redant" ] && link biome/redant.biome.json "$HOME/Dev/redant/biome.json"
+link prettier/home.prettierrc "$HOME/.prettierrc"
 link bin/zed-pint          "$HOME/.local/bin/zed-pint"
+link bin/fmt-js            "$HOME/.local/bin/fmt-js"
 link claude/format-after-edit.sh "$HOME/.claude/hooks/format-after-edit.sh"
 
 if [ ! -s "$HOME/intelephense/licence.txt" ]; then

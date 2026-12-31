@@ -1,0 +1,45 @@
+#!/bin/sh
+# JS/TS/JSON/CSS formatter shared by Zed (format on save) and the Claude Code hook.
+# Usage: fmt-js <file path> < code  → prints the formatted code.
+# The project's own formatter wins. Walking up from the file, the nearest folder with one of these decides:
+#   biome.json / biome.jsonc                      -> biome
+#   vite.config.* with a `fmt:` block (Vite+)     -> node_modules/.bin/vp fmt   (oxfmt with the project's rules)
+#   .oxfmtrc.json / .oxfmtrc.jsonc                -> node_modules/.bin/oxfmt
+#   .prettierrc* / prettier.config.*              -> prettier (project's own, else Homebrew's)
+# None found: Homebrew's prettier with ~/.prettierrc, the personal fallback style, plus the project's .editorconfig.
+# On any error (syntax error mid-edit, ignored file) it prints the code unchanged, so a save never wipes a file.
+
+file="$1"
+[ -n "$file" ] || { cat; exit 0; }
+
+in="$(mktemp -t fmtjs)"; out="$(mktemp -t fmtjs)"
+trap 'rm -f "$in" "$out"' EXIT
+cat > "$in"
+
+dir="$(cd "$(dirname "$file")" 2>/dev/null && pwd)" || dir="$PWD"
+tool=fallback; root="$dir"
+
+d="$dir"
+while [ -n "$d" ] && [ "$d" != "/" ]; do
+  if [ -f "$d/biome.json" ] || [ -f "$d/biome.jsonc" ]; then tool=biome; root="$d"; break; fi
+  if [ -x "$d/node_modules/.bin/vp" ] && grep -Eqs '^[[:space:]]*fmt[[:space:]]*:' "$d"/vite.config.*; then tool=vp; root="$d"; break; fi
+  if [ -f "$d/.oxfmtrc.json" ] || [ -f "$d/.oxfmtrc.jsonc" ]; then tool=oxfmt; root="$d"; break; fi
+  if ls "$d"/.prettierrc* "$d"/prettier.config.* >/dev/null 2>&1; then tool=prettier; root="$d"; break; fi
+  [ -d "$d/.git" ] && break
+  d="$(dirname "$d")"
+done
+
+case "$tool" in
+  vp)       (cd "$root" && ./node_modules/.bin/vp fmt --stdin-filepath="$file") ;;
+  oxfmt)    (cd "$root" && ./node_modules/.bin/oxfmt --stdin-filepath="$file") ;;
+  prettier) p="$root/node_modules/.bin/prettier"; [ -x "$p" ] || p=/opt/homebrew/bin/prettier
+            (cd "$root" && "$p" --stdin-filepath "$file") ;;
+  biome)    b="$root/node_modules/.bin/biome"; [ -x "$b" ] || b=/opt/homebrew/bin/biome
+            (cd "$root" && "$b" format --stdin-file-path="$file") ;;
+  *)        # Prettier finds ~/.prettierrc by walking up; outside ~ it has to be told
+            cfg=""
+            case "$dir/" in "$HOME"/*) ;; *) cfg="--config=$HOME/.prettierrc" ;; esac
+            (cd "$root" && /opt/homebrew/bin/prettier $cfg --stdin-filepath "$file") ;;
+esac < "$in" > "$out" 2>/dev/null
+
+if [ $? -eq 0 ] && [ -s "$out" ]; then cat "$out"; else cat "$in"; fi
