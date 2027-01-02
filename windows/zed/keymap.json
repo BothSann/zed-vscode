@@ -1,0 +1,10 @@
+// Zed keymap for Windows. Ctrl+` already toggles the terminal in the VS Code base keymap.
+// Ctrl+Left in the file tree collapses every open folder (Cmd+Left on the Mac).
+[
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "ctrl-left": "project_panel::CollapseAllEntries"
+    }
+  }
+]

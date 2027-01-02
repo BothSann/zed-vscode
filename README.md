@@ -26,6 +26,27 @@ already there, it gets moved to `<name>.pre-link` first.
 Secrets aren't stored here. The Intelephense licence key lives in
 `~/intelephense/licence.txt`, and both editors read it from there.
 
+## Windows
+
+```powershell
+.\windows\install.ps1
+```
+
+It links the files in `windows/` the same way `install.sh` does on the Mac, with the same
+`.pre-link` backups. It needs symlink rights (Developer Mode, or run as administrator).
+
+| File here | Linked to |
+|---|---|
+| `windows/zed/*.json` | `%APPDATA%\Zed\` |
+| `windows/vscode/*.json` | `%APPDATA%\Code\User\` |
+| `prettier/home.prettierrc` | `~/.prettierrc` and `D:\.prettierrc` |
+| `windows/bin/fmt-js.mjs` | `~/.local/bin/fmt-js.mjs` |
+| `windows/bin/zed-pint.mjs` | `~/.local/bin/zed-pint.mjs` |
+| `windows/claude/format-after-edit.mjs` | `~/.claude/hooks/format-after-edit.mjs` |
+
+The Windows settings are separate files, so a shared change on the Mac must be copied into `windows/` too.
+`fmt-js.mjs` is a Node version of `bin/fmt-js` with the same rules, so change both together.
+
 ## Shared settings
 
 | What | Zed | VS Code | Value |

@@ -1,0 +1,322 @@
+// Zed settings for Windows, linked from the zed-vscode repo (see its README, "Windows").
+// Shared values match ../../zed/settings.json. The rest is Windows-only.
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+//
+// Restored 2026-07-14 from backup-20260709-231056 (pre-PC-reset tune-up).
+// Secrets (GitHub PAT, Intelephense licence key) were deliberately NOT restored —
+// see §0 of D:\Desktop\zed-ide-performance\README.md to re-add them.
+{
+  "markdown_preview": {
+    "font_size": 13,
+    "limit_content_width": false
+  },
+  "ui_font_family": ".ZedSans",
+  "reduce_motion": "off",
+  "cursor_shape": "block",
+  "tabs": {
+    "file_icons": true,
+    "git_status": true
+  },
+  "minimap": {
+    "show": "never" // off = less GPU/CPU render work (flip to "always" if you miss it)
+  },
+  // ─── Performance: kill background telemetry ────────────────────────────────
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  // ─── Performance: stop scanning/watching/searching generated & dep folders ──
+  // NOTE: Zed REPLACES (not merges) the default list, so the VCS/system defaults
+  // are repeated here, then the heavy build/dependency dirs are appended.
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/.jj",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings",
+    "**/node_modules",
+    "**/vendor",
+    "**/dist",
+    "**/build",
+    "**/.next",
+    "**/out",
+    "**/coverage",
+    "**/.turbo",
+    "**/.cache",
+    "**/storage/framework",
+    "**/bootstrap/cache",
+    "**/public/build",
+    "**/public/hot",
+    "**/__pycache__",
+    "**/target",
+    "**/storage"
+  ],
+  // ─── Restore the pre-reset extension set (Zed installs these on launch) ─────
+  // discord-presence is intentionally absent: it ran a persistent background LSP.
+  "auto_install_extensions": {
+    "blade": true,
+    "dockerfile": true,
+    "emmet": true,
+    "git-firefly": true,
+    "html": true,
+    "ini": true,
+    "java": true,
+    "laravel": false, // community server; its binary is blocked by Smart App Control
+    "laravel-official": true,
+    "docker-compose": true,
+    "mcp-server-context7": true,
+    "nginx": true,
+    "php": true,
+    "phpcs": false, // binary blocked by Smart App Control; Laravel projects use Pint
+    "powershell": true,
+    "python-requirements": true,
+    "react-snippets-es7": true,
+    "sql": true,
+    "toml": true,
+    "zedokai": true,
+    "material-icon-theme": true
+  },
+  "toolbar": {
+    "breadcrumbs": true
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "agent_buffer_font_size": 15.0,
+  "edit_predictions": {
+    "mode": "subtle",
+    "provider": "zed",
+    "allow_data_collection": "yes",
+    "codestral": {
+      "model": "codestral-latest"
+    }
+  },
+  "ui_font_weight": 450.0,
+  "agent_ui_font_size": 16.0,
+  "cli_default_open_behavior": "new_window",
+  "project_panel": {
+    "default_width": 500.0,
+    "dock": "left"
+  },
+  "context_servers": {
+    "mcp-server-context7": {
+      "enabled": true,
+      "remote": false,
+      "settings": {
+        "context7_api_key": ""
+      }
+    }
+  },
+  "agent": {
+    "sandbox_permissions": {
+      "allow_unsandboxed": true
+    },
+    "tool_permissions": {
+      "tools": {
+        "terminal": {
+          "default": "allow"
+        }
+      }
+    },
+    "default_profile": "write",
+    "default_model": {
+      "effort": "high",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "enable_thinking": true
+    },
+    "favorite_models": [
+      {
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-6",
+        "enable_thinking": true,
+        "effort": "high"
+      },
+      {
+        "provider": "zed.dev",
+        "model": "gpt-5.4",
+        "enable_thinking": true,
+        "effort": "medium"
+      }
+    ],
+    "model_parameters": [],
+    "dock": "right",
+    "sidebar_side": "right"
+  },
+  "buffer_line_height": {
+    "custom": 1.6
+  },
+  "buffer_font_weight": 400,
+  "terminal": {
+    "dock": "bottom",
+    "font_size": 12,
+    "font_weight": 400,
+    "font_family": "JetBrainsMono Nerd Font Mono",
+    "line_height": {
+      "custom": 1.618
+    }
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme"
+  },
+  "agent_servers": {
+    "codex-acp": {
+      "type": "registry"
+    },
+    "cursor": {
+      "type": "registry"
+    },
+    "github-copilot-cli": {
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "cursor_blink": true,
+  "cursor_animation": { "enabled": true },
+  "diff_view_style": "unified",
+  "autosave": "on_focus_change",
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "soft_wrap": "editor_width",
+  "tab_size": 2, // fallback only: .editorconfig wins (4 for PHP, Python, Java...)
+  "show_wrap_guides": true,
+  "wrap_guides": [120],
+  "colorize_brackets": true,
+  "indent_guides": { "enabled": true },
+  "diagnostics": { "inline": { "enabled": false } },
+  "restore_on_startup": "empty_tab",
+  "outline_panel": { "dock": "left" },
+  "hard_tabs": false, // spaces, like VS Code editor.insertSpaces
+  "format_on_save": "on", // like VS Code editor.formatOnSave; Prettier still applies .prettierrc
+  // Formatting kept in step with VS Code + Claude Code hook. Source of truth:
+  // ~/.editorconfig and D:\.editorconfig (Zed reads them natively).
+  "ensure_final_newline_on_save": true, // VS Code files.insertFinalNewline
+  "remove_trailing_whitespace_on_save": true, // VS Code files.trimTrailingWhitespace
+  "base_keymap": "VSCode",
+  "ui_font_size": 14.0,
+  "buffer_font_size": 14.0,
+  "theme": {
+    "mode": "system",
+    "light": "Zedokai Light",
+    "dark": "One Dark"
+  },
+  "agent_buffer_font_family": ".ZedMono",
+  "agent_ui_font_family": "JetBrainsMono Nerd Font Mono",
+  // "lsp": { "intelephense": { "initialization_options": { "licenceKey": "<key>" } } }
+  // ↑ re-add your Intelephense licence key here if you still have it.
+
+  // 2-space indent for the JS/web stack (Prettier's default), same as the
+  // Mac. PHP, Blade, Python and Java use 4. A project's .prettierrc/.editorconfig still wins.
+  "languages": {
+    // fmt-js uses the project's own formatter (Biome, Vite+, oxfmt or Prettier), else Prettier.
+    "JavaScript": {
+      "tab_size": 2,
+      "formatter": {
+        "external": { "command": "node", "arguments": ["C:/Users/thann/.local/bin/fmt-js.mjs", "{buffer_path}"] }
+      }
+    },
+    "TypeScript": {
+      "tab_size": 2,
+      "formatter": {
+        "external": { "command": "node", "arguments": ["C:/Users/thann/.local/bin/fmt-js.mjs", "{buffer_path}"] }
+      }
+    },
+    "TSX": {
+      "tab_size": 2,
+      "formatter": {
+        "external": { "command": "node", "arguments": ["C:/Users/thann/.local/bin/fmt-js.mjs", "{buffer_path}"] }
+      }
+    },
+    "JSON": {
+      "tab_size": 2,
+      "formatter": {
+        "external": { "command": "node", "arguments": ["C:/Users/thann/.local/bin/fmt-js.mjs", "{buffer_path}"] }
+      }
+    },
+    "JSONC": {
+      "tab_size": 2,
+      "formatter": {
+        "external": { "command": "node", "arguments": ["C:/Users/thann/.local/bin/fmt-js.mjs", "{buffer_path}"] }
+      }
+    },
+    "CSS": {
+      "tab_size": 2,
+      "formatter": {
+        "external": { "command": "node", "arguments": ["C:/Users/thann/.local/bin/fmt-js.mjs", "{buffer_path}"] }
+      }
+    },
+    "HTML": { "tab_size": 2 },
+    "YAML": { "tab_size": 2 },
+    // VS Code formats Markdown with Prettier on save; Zed's default is off.
+    // Two trailing spaces = hard line break, so never trim them.
+    "Markdown": {
+      "tab_size": 2,
+      "format_on_save": "on",
+      "formatter": "prettier",
+      "remove_trailing_whitespace_on_save": false
+    },
+    // PHP: Intelephense for the language, the official Laravel server for
+    // routes/config/views. The others are left out on purpose:
+    //   laravel-lsp (community) and phpcs: unsigned, blocked by Smart App Control.
+    //   phpactor, phpantom, phptools: would duplicate Intelephense's answers.
+    // Formatting: the project's own Pint on save, through windows/bin/zed-pint.mjs.
+    // A project without Pint is left untouched.
+    "PHP": {
+      "language_servers": ["intelephense", "laravel"],
+      "tab_size": 4,
+      // Without this Zed formats PHP with Prettier, which rewrites 'single'
+      // quotes to "double" on every save and fights Pint.
+      "formatter": {
+        "external": {
+          "command": "node",
+          "arguments": ["C:/Users/thann/.local/bin/zed-pint.mjs", "{buffer_path}"]
+        }
+      },
+      "prettier": { "allowed": false },
+      "format_on_save": "on"
+    },
+    "Java": { "tab_size": 4 },
+    "Blade": {
+      "tab_size": 4,
+      "language_servers": ["intelephense", "laravel"],
+      "format_on_save": "off" // like VS Code [blade]
+    },
+    // Ruff sorts imports on save, using the project's [tool.ruff] rules.
+    "Python": {
+      "tab_size": 4,
+      "formatter": { "language_server": { "name": "ruff" } }, // same as VS Code [python]
+      "code_actions_on_format": { "source.organizeImports.ruff": true }
+    },
+    "SCSS": {
+      "tab_size": 2
+    },
+    "LESS": {
+      "tab_size": 2
+    },
+    "Vue.js": {
+      "tab_size": 2
+    },
+    "GraphQL": {
+      "tab_size": 2
+    }
+  },
+  "buffer_font_features": {
+    "calt": true
+  }
+}

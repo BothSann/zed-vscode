@@ -1,0 +1,18 @@
+// Zed tasks for Windows, mirror of ../vscode/tasks.json
+[
+  {
+    "label": "Pint: format current file",
+    "command": "php",
+    "args": ["vendor/bin/pint", "$ZED_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "never",
+    "hide": "on_success"
+  },
+  {
+    "label": "Pint: format whole project",
+    "command": "php",
+    "args": ["vendor/bin/pint"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  }
+]

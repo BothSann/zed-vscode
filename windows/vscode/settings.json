@@ -1,0 +1,203 @@
+// VS Code settings for Windows, linked from the zed-vscode repo (see its README, "Windows").
+// Shared values match ../../vscode/settings.json. The rest is Windows-only.
+{
+  "window.zoomLevel": 1,
+
+  // Markdown preview font size
+  "markdown.preview.fontSize": 15,
+  "markdown.preview.lineHeight": 1.6,
+  "workbench.settings.applyToAllProfiles": [],
+
+  // ─── Editor: Typography ───────────────────────────────────────────────────
+  "editor.fontFamily": "'JetBrainsMono Nerd Font', Consolas, monospace",
+  "editor.fontSize": 14,
+  "editor.fontWeight": "normal",
+  "editor.lineHeight": 1.5,
+  "editor.fontLigatures": true,
+  "editor.allowVariableFonts": false,
+  "editor.wordWrap": "on",
+  "editor.tabCompletion": "on",
+  "editor.autoClosingBrackets": "always",
+  "editor.autoClosingComments": "always",
+
+  // ─── Motion: kept deliberately. All compositor-cheap. ─────────────────────
+  "editor.smoothScrolling": true,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "workbench.list.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true,
+
+  // ─── Editor: polish (GPU-rendered, effectively free) ──────────────────────
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.indentation": true,
+  "editor.padding.top": 8,
+  "editor.renderLineHighlight": "all",
+  "editor.roundedSelection": true,
+  "workbench.tree.indent": 16,
+  "window.commandCenter": true,
+  "window.density.editorTabHeight": "compact",
+  "breadcrumbs.enabled": true,
+  "editor.formatOnSave": true,
+  "files.autoSave": "onFocusChange",
+  "diffEditor.ignoreTrimWhitespace": false,
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+
+  // ─── Terminal ─────────────────────────────────────────────────────────────
+  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font Mono",
+  "terminal.integrated.fontSize": 12,
+  "terminal.integrated.fontWeight": "normal",
+  "terminal.integrated.gpuAcceleration": "on",
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  PERFORMANCE — restored 2026-07-17 (was absent from live config; see README §5.3)
+  // ══════════════════════════════════════════════════════════════════════════
+
+  // ─── Biggest win: stop watching/indexing generated & dependency folders ───
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/vendor/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/.next/**": true,
+    "**/out/**": true,
+    "**/coverage/**": true,
+    "**/storage/framework/**": true,
+    "**/bootstrap/cache/**": true,
+    "**/public/build/**": true,
+    "**/public/hot/**": true,
+    "**/.turbo/**": true,
+    "**/.cache/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/vendor": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true,
+    "**/coverage": true,
+    "**/public/build": true,
+    "**/storage/framework": true,
+    "**/*.min.js": true,
+    "**/*.map": true,
+    "**/composer.lock": true,
+    "**/package-lock.json": true,
+    "**/pnpm-lock.yaml": true
+  },
+  "search.followSymlinks": false,
+  "search.smartCase": true,
+
+  // ─── Editor rendering ─────────────────────────────────────────────────────
+  "editor.largeFileOptimizations": true,
+  "editor.minimap.enabled": false,
+  "editor.stickyScroll.enabled": false, // KEEP false — README §3.3
+  "editor.accessibilitySupport": "off", // stops auto-entry into slow screen-reader render mode
+
+  // ─── Kill background chatter ──────────────────────────────────────────────
+  // NOTE: extensions.autoCheckUpdates / update.mode deliberately NOT set — they
+  // delay security patches (README §5.3). Same for workbench.editor.limit and
+  // editor.hover.delay.
+  "telemetry.telemetryLevel": "off",
+  "workbench.enableExperiments": false,
+  "workbench.settings.enableNaturalLanguageSearch": false,
+  "npm.fetchOnlinePackageInfo": false,
+  "extensions.ignoreRecommendations": true,
+  "git.autofetch": false,
+  "git.confirmSync": false,
+
+  // ─── TypeScript server ────────────────────────────────────────────────────
+  "js/ts.tsserver.maxMemory": 4096,
+
+  // ─── Misc ─────────────────────────────────────────────────────────────────
+  "workbench.browser.openLocalhostLinks": false,
+  "security.allowedUNCHosts": ["wsl.localhost"],
+  "json.schemaDownload.trustedDomains": {
+    "https://schemastore.azurewebsites.net/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://www.schemastore.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://spec.openapis.org/": true,
+    "https://json-schema.org/": true,
+    "https://developer.microsoft.com/json-schemas/": true
+  },
+  "editor.cursorStyle": "block",
+  "terminal.integrated.initialHint": false,
+  "editor.detectIndentation": true,
+
+  // ─── Formatting: kept in step with Zed + Claude Code hook ─────────────────
+  // Source of truth: ~/.editorconfig and D:\.editorconfig (EditorConfig ext
+  // overrides the values below). These are only the fallback outside them.
+  "editor.tabSize": 2,
+  "editor.rulers": [120],
+  "files.trimFinalNewlines": true,
+  "editor.insertSpaces": true,
+  "files.eol": "\n",
+  "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][css][scss][less][html][vue][yaml][markdown][graphql]": {
+    "editor.tabSize": 2
+  },
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "scminput": false,
+    "markdown": false
+  },
+  "github.copilot.nextEditSuggestions.eagerness": "low",
+  "workbench.colorTheme": "Monokai Pro Light",
+  "github.copilot.chat.languageContext.inline.typescript.enabled": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "workbench.iconTheme": "material-icon-theme",
+
+  // ─── Laravel / PHP ────────────────────────────────────────────────────────
+  "files.associations": { "*.blade.php": "blade", ".env*": "dotenv" },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  // Pint on save, using only the project's own vendor/bin/pint.
+  "[php]": {
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "open-southeners.laravel-pint",
+    "editor.formatOnSave": true
+  },
+  "intelephense.format.enable": false,
+  "laravel-pint.enable": true,
+  "laravel-pint.fallbackToGlobalBin": false,
+  "php.suggest.basic": false,
+  "php.validate.enable": false,
+  "eslint.useFlatConfig": true,
+  "errorLens.enabled": false, // no error text at line end, same as Zed
+  "[java]": { "editor.tabSize": 4 },
+  "[blade]": {
+    "editor.tabSize": 4,
+    "editor.formatOnSave": false
+  },
+  "emmet.includeLanguages": { "blade": "html" },
+  "intelephense.files.maxSize": 5000000,
+  // Workspace Trust off, same as the Mac. Delete the next line to get the safety prompt back.
+  "security.workspace.trust.enabled": false,
+  "security.workspace.trust.untrustedFiles": "open",
+
+  // ─── Python ────────────────────────────────────────────────────────
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    // Same as Zed: sort imports only. fixAll removed: it deletes "unused"
+    // imports Claude adds before writing the code that uses them.
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "terminal.integrated.lineHeight": 1.1,
+  "workbench.preferredLightColorTheme": "Monokai Pro Light",
+  "workbench.preferredDarkColorTheme": "Monokai Pro (Filter Spectrum)",
+  "window.autoDetectColorScheme": false,
+  "editor.linkedEditing": true
+}
