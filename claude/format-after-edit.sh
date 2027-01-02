@@ -1,7 +1,7 @@
 #!/bin/sh
 # Claude Code PostToolUse hook: format a file right after Claude edits it, with the
 # same tools and configs Zed and VS Code use on save. Then cmd+s has nothing left to change.
-#   JS/TS/JSON/CSS            -> biome   (project biome.json, else ~/Dev/redant/biome.json, else ~/biome.json)
+#   JS/TS/JSON/CSS            -> fmt-js  (the project's own formatter, else prettier with ~/.prettierrc)
 #   HTML/MD/YAML/SCSS/Vue     -> prettier
 #   PHP                       -> the project's own vendor/bin/pint (skipped if the project has none)
 # Never blocks Claude: always exits 0.
@@ -14,8 +14,12 @@ dir="$(dirname "$f")"
 
 case "$f" in
   *.js|*.jsx|*.mjs|*.cjs|*.ts|*.tsx|*.mts|*.cts|*.json|*.jsonc|*.css)
-    # Biome finds its config from the working directory upward, like the editors do
-    (cd "$dir" && /opt/homebrew/bin/biome format --write "$f") >/dev/null 2>&1
+    # Same script Zed runs on save; it prints the code unchanged if it can't format it
+    tmp="$(mktemp -t fmthook)"
+    if "$HOME/.local/bin/fmt-js" "$f" < "$f" > "$tmp" 2>/dev/null && [ -s "$tmp" ]; then
+      cmp -s "$tmp" "$f" || cat "$tmp" > "$f"
+    fi
+    rm -f "$tmp"
     ;;
   *.html|*.md|*.yml|*.yaml|*.scss|*.vue)
     (cd "$dir" && /opt/homebrew/bin/prettier --write "$f") >/dev/null 2>&1

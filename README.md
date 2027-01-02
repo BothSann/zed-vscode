@@ -19,8 +19,7 @@ already there, it gets moved to `<name>.pre-link` first.
 |---|---|
 | `zed/settings.json`, `keymap.json`, `tasks.json` | `~/.config/zed/` |
 | `vscode/settings.json`, `keybindings.json`, `tasks.json` | `~/Library/Application Support/Code/User/` (Default profile) |
-| `biome/home.biome.json` | `~/biome.json` |
-| `biome/redant.biome.json` | `~/Dev/redant/biome.json` |
+| `prettier/home.prettierrc` | `~/.prettierrc` |
 | `bin/zed-pint` | `~/.local/bin/zed-pint` |
 | `claude/format-after-edit.sh` | `~/.claude/hooks/format-after-edit.sh` |
 
@@ -53,26 +52,35 @@ Secrets aren't stored here. The Intelephense licence key lives in
 | Final newline | `ensure_final_newline_on_save` | `files.insertFinalNewline` | on |
 | Autosave | `autosave` | `files.autoSave` | on focus change |
 | Format on save | `format_on_save` | `editor.formatOnSave` | on |
-| JS/TS/JSON/CSS formatter | `languages.*.formatter` → biome | `[lang].editor.defaultFormatter` → `biomejs.biome` | Biome |
+| JS/TS/JSON/CSS formatter | `languages.*.formatter` → `fmt-js` | `[lang].editor.defaultFormatter` → `esbenp.prettier-vscode` | Project's own (Zed), Prettier (VS Code) |
 | HTML/MD/YAML formatter | built-in Prettier | `esbenp.prettier-vscode` | Prettier |
 | PHP formatter | `languages.PHP.formatter` → `zed-pint` | `[php].editor.defaultFormatter` → `open-southeners.laravel-pint` | Pint (project's own only) |
 | Pint whole project | `tasks.json` | `tasks.json` | manual task |
 
 A project's own `.editorconfig` overrides tab size and whitespace in both editors.
 
-## Biome
+## Prettier
 
-`~/biome.json` is the fallback style for any project that has no `biome.json`
-of its own. Biome looks for a config in the project folder first, then in each
-parent folder going up. Rules: 2 spaces, 120 width, double quotes, semicolons,
-trailing commas. **Lint and import sorting are off**, so it only formats.
+`~/.prettierrc` is the fallback style for any project that has no Prettier config of its own.
+Rules: 120 width, and Prettier's defaults (2 spaces, double quotes, semicolons, trailing commas).
 
-A project's own `biome.json` wins, including whatever lint rules it turns on.
+It sets no indent on purpose: a project's `.editorconfig` then decides, so work projects get
+their 4 spaces. A project's own `.prettierrc` wins over all of this.
 
-One catch: Biome only reads a project's `.editorconfig` when that project has its own `biome.json`.
-So work projects get their own folder-level copy: `biome/redant.biome.json` is linked to
-`~/Dev/redant/biome.json`. It's the same style but with 4 spaces, matching those projects'
-`.editorconfig`. It sits outside every work repo, so nothing gets committed there.
+## fmt-js: the project's own JS/TS formatter
+
+`bin/fmt-js` (linked to `~/.local/bin/fmt-js`) formats JS/TS/JSON/CSS with whatever the
+project uses, so a save matches the project's CI. Walking up from the file, the nearest folder with one of these wins:
+
+| Project has | Tool |
+|---|---|
+| `biome.json` / `biome.jsonc` | Biome |
+| `vite.config.*` with a `fmt:` block (Vite+) | `node_modules/.bin/vp fmt` (oxfmt with the project's rules) |
+| `.oxfmtrc.json` / `.oxfmtrc.jsonc` | `node_modules/.bin/oxfmt` |
+| `.prettierrc*` / `prettier.config.*` | Prettier (project's own, else Homebrew's) |
+| none of these | Homebrew's Prettier with `~/.prettierrc` |
+
+If the tool fails (a syntax error mid-edit, or an ignored file), it prints the code unchanged.
 
 ## Claude Code (AI agent)
 
@@ -83,7 +91,7 @@ with the same tool the editors use on save:
 
 | Files | Tool |
 |---|---|
-| JS/TS/JSON/CSS | `biome format --write` (same `biome.json` lookup as the editors) |
+| JS/TS/JSON/CSS | `fmt-js` (same script Zed runs on save) |
 | HTML/MD/YAML/SCSS/Vue | `prettier --write` |
 | PHP (not Blade) | project's own `vendor/bin/pint`, skipped if the project has none |
 

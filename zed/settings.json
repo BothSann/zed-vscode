@@ -2,18 +2,29 @@
 // See ../README.md for the side-by-side table of every shared setting.
 {
   // ---- Look (shared with VS Code) ----
-  "ui_font_size": 15.0,
+  "ui_font_size": 14.0,
   "agent_buffer_font_size": 15.0,
   "agent_ui_font_size": 16.0,
-  "theme": "Zedokai Light",
-  "icon_theme": "Material Icon Theme",
+  "theme": {
+    "mode": "system",
+    "light": "Zedokai Light",
+    "dark": "One Dark"
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme"
+  },
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "buffer_font_features": { "calt": true },
-  "buffer_font_size": 15,
-  "buffer_line_height": { "custom": 1.5 },
+  "buffer_font_size": 14.0,
+  "buffer_line_height": { "custom": 1.6 },
   "base_keymap": "VSCode",
 
   // ---- Editor behaviour (shared with VS Code) ----
+  "cursor_shape": "block",
+  "cursor_blink": true,
+  "cursor_animation": { "enabled": true },
   "tab_size": 2,
   "soft_wrap": "editor_width",
   "show_wrap_guides": true,
@@ -28,9 +39,11 @@
   "format_on_save": "on",
 
   // ---- Zed only ----
-  "edit_predictions": { "mode": "eager" },
+  "edit_predictions": { "mode": "subtle" },
+  "restore_on_startup": "empty_tab",
   "cli_default_open_behavior": "new_window",
-  "markdown_preview": { "limit_content_width": false },
+  "diff_view_style": "unified", // git changes in one column (not side by side)
+  "markdown_preview": { "limit_content_width": false, "font_size": 13 },
 
   // ---- Panel layout ----
   "project_panel": { "dock": "left" },
@@ -40,7 +53,7 @@
   "terminal": {
     "dock": "bottom",
     "font_family": "JetBrainsMono Nerd Font Mono",
-    "font_size": 14,
+    "font_size": 12,
     "line_height": "comfortable"
   },
 
@@ -68,26 +81,38 @@
 
   // ---- Extensions Zed installs automatically ----
   "auto_install_extensions": {
-    "biome": true,
     "php": true,
     "html": true,
     "emmet": true
   },
 
   // ---- Formatting ----
-  // JS/TS/JSON/CSS: Biome formats on save. Style comes from the project's biome.json,
-  // or ~/biome.json (../biome/home.biome.json) when the project has none. No lint auto-fix,
-  // no import sorting on save. HTML/Markdown/YAML: Zed's built-in Prettier.
+  // JS/TS/JSON/CSS: fmt-js (~/.local/bin/fmt-js, linked from ../bin/fmt-js) uses the project's own
+  // formatter: biome.json -> Biome, Vite+ `fmt` -> vp fmt (oxfmt), .oxfmtrc -> oxfmt, .prettierrc -> Prettier.
+  // A project with none gets Prettier with ~/.prettierrc (../prettier/home.prettierrc). On a syntax error it
+  // leaves the file as it is. HTML/Markdown/YAML: Zed's built-in Prettier.
   // PHP: Pint formats on save (via ~/.local/bin/zed-pint, linked from ../bin/zed-pint).
   // Projects without vendor/bin/pint are left untouched. Intelephense still does IntelliSense.
   // Intelephense licence key is read from ~/intelephense/licence.txt (not in this file).
   "languages": {
-    "JavaScript": { "formatter": { "language_server": { "name": "biome" } } },
-    "TypeScript": { "formatter": { "language_server": { "name": "biome" } } },
-    "TSX": { "formatter": { "language_server": { "name": "biome" } } },
-    "JSON": { "formatter": { "language_server": { "name": "biome" } } },
-    "JSONC": { "formatter": { "language_server": { "name": "biome" } } },
-    "CSS": { "formatter": { "language_server": { "name": "biome" } } },
+    "JavaScript": {
+      "formatter": { "external": { "command": "/Users/user/.local/bin/fmt-js", "arguments": ["{buffer_path}"] } }
+    },
+    "TypeScript": {
+      "formatter": { "external": { "command": "/Users/user/.local/bin/fmt-js", "arguments": ["{buffer_path}"] } }
+    },
+    "TSX": {
+      "formatter": { "external": { "command": "/Users/user/.local/bin/fmt-js", "arguments": ["{buffer_path}"] } }
+    },
+    "JSON": {
+      "formatter": { "external": { "command": "/Users/user/.local/bin/fmt-js", "arguments": ["{buffer_path}"] } }
+    },
+    "JSONC": {
+      "formatter": { "external": { "command": "/Users/user/.local/bin/fmt-js", "arguments": ["{buffer_path}"] } }
+    },
+    "CSS": {
+      "formatter": { "external": { "command": "/Users/user/.local/bin/fmt-js", "arguments": ["{buffer_path}"] } }
+    },
     "PHP": {
       "tab_size": 4,
       "language_servers": ["intelephense", "!phpactor", "..."],
