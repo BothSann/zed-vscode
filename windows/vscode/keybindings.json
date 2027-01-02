@@ -1,0 +1,8 @@
+// Ctrl+Left in the file tree collapses every open folder (same in Zed; Cmd+Left on the Mac).
+[
+  {
+    "key": "ctrl+left",
+    "command": "workbench.files.action.collapseExplorerFolders",
+    "when": "filesExplorerFocus && !inputFocus"
+  }
+]
